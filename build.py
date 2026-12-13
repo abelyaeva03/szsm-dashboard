@@ -2,7 +2,7 @@ import io,json,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 r=lambda p:io.open(p,encoding='utf-8').read()
 KEYS=['campaigns','age','balance','device','gender','geo','weekly','monthly','plan','plan_all','qual_camp','quiz_qual','lead_types','daily_all','ads','creatives','ikr','meta','todo']
-OPT=['camp_weekly','geo_weekly','age_weekly','device_weekly','gender_weekly']
+OPT=['camp_weekly','geo_weekly','age_weekly','device_weekly','gender_weekly','ad_img','img_data']
 def load(k): return json.dumps(json.loads(r('data/%s.json'%k)),ensure_ascii=False,separators=(',',':'))
 data='const DATA={\n'+',\n'.join(k+':'+load(k) for k in KEYS+[o for o in OPT if os.path.exists('data/%s.json'%o)])+'\n};\n'
 shell=r('src/shell.html').replace('<!--RP_NOV-->',r('src/rp_nov.html'))
